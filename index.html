@@ -7,6 +7,7 @@
 <meta name="description" content="Dara Singh's Kulchas — Jammu's home of original Zaatar Kulcha Naan. Pure veg, desi ghee ka tadka, 2 branches, free home delivery. Take the ₹1,00,000 Kulcha Challenge!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" type="image/jpeg" href="470666185_509199315472595_1266482890801749836_n.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Kalam:wght@400;700&family=Karla:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
@@ -67,7 +68,11 @@ nav{
 }
 nav.scrolled{box-shadow:0 6px 24px rgba(35,21,18,.18)}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand .stache{font-size:1.6rem;line-height:1}
+.brand-logo{
+  width:46px;height:46px;border-radius:12px;
+  border:2px solid var(--ink);object-fit:cover;
+  box-shadow:2px 2px 0 var(--ink);
+}
 .brand-name{
   font-family:var(--font-display);
   font-size:1.05rem;letter-spacing:.02em;
@@ -223,9 +228,10 @@ h2{
   border-radius:20px;overflow:hidden;
   transform:rotate(-2deg);
   box-shadow:14px 14px 0 rgba(0,0,0,.22);
+  max-width:470px;margin:0 auto;
 }
-.story-img img{width:100%;height:480px;object-fit:cover;transition:transform .5s}
-.story-img:hover img{transform:scale(1.05)}
+.story-img img{width:100%;height:auto;display:block;transition:transform .5s}
+.story-img:hover img{transform:scale(1.03)}
 
 /* ============ STATS BAND ============ */
 .stats{
@@ -407,7 +413,12 @@ footer{
   background:var(--ink);color:var(--cream);
   padding:5rem 5vw 2.5rem;text-align:center;
 }
-.foot-stache{font-size:3.2rem;line-height:1;margin-bottom:1rem}
+.foot-logo{
+  width:100px;height:100px;border-radius:22px;
+  border:3px solid var(--yellow);object-fit:cover;
+  margin:0 auto 1.3rem;
+  box-shadow:5px 5px 0 rgba(255,194,29,.35);
+}
 footer .big{
   font-family:var(--font-display);
   font-size:clamp(1.8rem,4vw,3rem);
@@ -438,7 +449,6 @@ footer .copy{font-size:.8rem;color:rgba(255,246,228,.4);border-top:1px solid rgb
   .hero{grid-template-columns:1fr;padding-top:8rem;min-height:auto}
   .hero-visual .frame img{height:340px}
   .story-grid{grid-template-columns:1fr;gap:2.5rem}
-  .story-img img{height:340px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .thali-grid{grid-template-columns:1fr}
   .menu-cols{grid-template-columns:1fr}
@@ -447,7 +457,22 @@ footer .copy{font-size:.8rem;color:rgba(255,246,228,.4);border-top:1px solid rgb
   .gallery-grid{grid-template-columns:1fr 1fr}
   .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1;height:240px}
 }
+/* floating WhatsApp bubble — always within thumb's reach */
+.wa-float{
+  position:fixed;bottom:22px;right:22px;z-index:999;
+  width:60px;height:60px;border-radius:50%;
+  background:#25D366;border:3px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;text-decoration:none;
+  box-shadow:4px 4px 0 var(--ink);
+  animation:bob 2.6s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
 @media(max-width:760px){
+  nav{padding:.7rem 4vw;gap:.5rem}
+  .brand-logo{width:38px;height:38px}
+  .brand-name{font-size:.8rem}
   .nav-links{
     display:none;
     position:absolute;top:100%;left:0;right:0;
@@ -457,8 +482,16 @@ footer .copy{font-size:.8rem;color:rgba(255,246,228,.4);border-top:1px solid rgb
   .nav-links.open{display:flex}
   .nav-links li{text-align:center;padding:.9rem 0}
   .burger{display:block}
-  .nav-cta{display:none}
+  .nav-cta{font-size:.68rem;padding:.5rem .85rem}
   section{padding:4.5rem 6vw}
+  .hero{padding-top:7.5rem}
+  .hero-visual .frame img{height:280px}
+  .sticker{font-size:.85rem;padding:.5rem .9rem}
+  .stats{grid-template-columns:repeat(2,1fr);padding:3rem 6vw;gap:1.5rem}
+  .prize{text-shadow:4px 4px 0 var(--red)}
+  .btn{padding:.9rem 1.6rem;font-size:.92rem}
+  .thali:hover{transform:none;box-shadow:none}
+  .wa-float{width:54px;height:54px;bottom:16px;right:16px}
 }
 </style>
 </head>
@@ -467,7 +500,7 @@ footer .copy{font-size:.8rem;color:rgba(255,246,228,.4);border-top:1px solid rgb
 <!-- ================= NAV ================= -->
 <nav id="nav">
   <a class="brand" href="#top">
-    <span class="stache">〰️</span>
+    <img class="brand-logo" src="470666185_509199315472595_1266482890801749836_n.jpg" alt="Dara Singh's Kulchas truck logo">
     <span class="brand-name">DARA SINGH'S <span>KULCHAS</span></span>
   </a>
   <ul class="nav-links" id="navLinks">
@@ -671,7 +704,7 @@ footer .copy{font-size:.8rem;color:rgba(255,246,228,.4);border-top:1px solid rgb
 
 <!-- ================= FOOTER ================= -->
 <footer id="contact">
-  <div class="foot-stache">🥸</div>
+  <img class="foot-logo" src="470666185_509199315472595_1266482890801749836_n.jpg" alt="Dara Singh's Kulchas truck logo">
   <div class="big">DIL SE DESI, JAMMU SE PYAR</div>
   <p class="hand">Great stories are shared over great food — come write yours.</p>
   <div class="socials">
@@ -681,6 +714,8 @@ footer .copy{font-size:.8rem;color:rgba(255,246,228,.4);border-top:1px solid rgb
   </div>
   <p class="copy">© 2026 Dara Singh's Kulchas · Home of the Original Kulchas · Pure Veg · Jammu, J&amp;K</p>
 </footer>
+
+<a class="wa-float" href="https://wa.me/919070099999?text=Hi%20Dara%20Singh's!%20I'd%20like%20to%20place%20an%20order." target="_blank" aria-label="Chat on WhatsApp">💬</a>
 
 <script>
 // ---------- sticky nav ----------
